@@ -167,6 +167,18 @@ inline esp_err_t end(httpd_req_t *req) {
     if (httpd_resp_sendstr_chunk(req, "</div></body></html>") != ESP_OK) return ESP_FAIL;
     return httpd_resp_sendstr_chunk(req, nullptr);
 }
+// A refused request, as a page in the chosen language instead of a bare text body.
+inline esp_err_t fail(httpd_req_t *req, const char *status, const char *message) {
+    char content[496];
+    const int size = std::snprintf(content, sizeof content,
+        "<main><div class=\"panel note\" role=\"alert\"><h3>Error</h3><p class=\"hint\">%s</p>"
+        "<a class=\"button\" href=\"/\">Back to settings</a></div></main>",
+        message);
+    if (size < 0 || size >= int(sizeof content)) return ESP_FAIL;
+    httpd_resp_set_status(req, status);
+    if (begin(req) != ESP_OK || httpd_resp_sendstr_chunk(req, content) != ESP_OK) return ESP_FAIL;
+    return end(req);
+}
 inline esp_err_t accepted(httpd_req_t *req, const char *message, const char *section) {
     char content[496];
     const int size = std::snprintf(content, sizeof content,

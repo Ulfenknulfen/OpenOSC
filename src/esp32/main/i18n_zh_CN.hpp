@@ -170,6 +170,24 @@ inline constexpr char DictionaryZhCn[] = R"json({
   "Name": "名称",
   "Bluetooth LE": "Bluetooth LE",
   "Bluetooth LE SCPI": "Bluetooth LE SCPI",
-  "wss://relay.example/device": "wss://relay.example/device"
+  "wss://relay.example/device": "wss://relay.example/device",
+  "Error": "错误",
+  "Could not read the hostname list.": "无法读取主机名列表。",
+  "Could not save remote access settings.": "无法保存远程访问设置。",
+  "Could not save the language": "无法保存语言",
+  "Could not save trusted SCPI hostnames.": "无法保存受信任的 SCPI 主机名。",
+  "Development Mode requires an active RDP0 instrument link.": "开发模式需要有效的 RDP0 仪器连接。",
+  "Enable Development Mode before starting Wireless SWD.": "启动 Wireless SWD 之前请先启用开发模式。",
+  "Enter a WSS URL with a path and a URL-safe token of 32 to 127 characters.": "请输入带路径的 WSS URL，以及 32 到 127 个字符、适用于 URL 的令牌。",
+  "Enter one plain DNS hostname per line within the list limit.": "每行输入一个普通 DNS 主机名，且不超过列表上限。",
+  "GPIO link is busy. Use Wireless SWD on the instrument or retry when the link is idle.": "GPIO 链路正忙。请在仪器上使用 Wireless SWD，或在链路空闲时重试。",
+  "Invalid form": "表单无效",
+  "Invalid hostname form.": "主机名表单无效。",
+  "Invalid origin": "来源无效",
+  "Page not found": "未找到页面",
+  "Settings could not be queued": "无法将设置加入队列",
+  "The hostname list is too long.": "主机名列表过长。",
+  "Unexpected request body": "意外的请求正文",
+  "Unknown language": "未知语言"
 })json";
 }
