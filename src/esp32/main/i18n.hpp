@@ -1,5 +1,6 @@
 #pragma once
 #include "esp_http_server.h"
+#include "nvs.h"
 #include "i18n_de.hpp"
 #include "i18n_es.hpp"
 #include "i18n_fr.hpp"
@@ -46,7 +47,30 @@ inline const Language *findPrimary(std::string_view primary) {
     return nullptr;
 }
 
-// The selector stores the choice as "lang=<tag>" in a cookie.
+// The choice is kept on the module, so it survives a restart and does not depend on the browser keeping cookies
+// (captive-portal windows often drop them).
+inline constexpr char StorageNamespace[] = "openosc_web";
+inline constexpr char StorageKey[] = "lang";
+
+inline const Language *fromStorage() {
+    nvs_handle_t nvs;
+    if (nvs_open(StorageNamespace, NVS_READONLY, &nvs) != ESP_OK) return nullptr;
+    char tag[8];
+    size_t size = sizeof tag;
+    const esp_err_t result = nvs_get_str(nvs, StorageKey, tag, &size);
+    nvs_close(nvs);
+    return result == ESP_OK ? find(tag) : nullptr;
+}
+
+inline bool store(const Language &language) {
+    nvs_handle_t nvs;
+    if (nvs_open(StorageNamespace, NVS_READWRITE, &nvs) != ESP_OK) return false;
+    const bool saved = nvs_set_str(nvs, StorageKey, language.tag) == ESP_OK && nvs_commit(nvs) == ESP_OK;
+    nvs_close(nvs);
+    return saved;
+}
+
+// The selector also stores the choice as "lang=<tag>" in a cookie.
 inline const Language *fromCookie(httpd_req_t *req) {
     char header[192];
     if (httpd_req_get_hdr_value_str(req, "Cookie", header, sizeof header) != ESP_OK) return nullptr;
@@ -85,6 +109,7 @@ inline const Language *fromAcceptLanguage(httpd_req_t *req) {
 }
 
 inline const Language &requestLanguage(httpd_req_t *req) {
+    if (const auto *language = fromStorage()) return *language;
     if (const auto *language = fromCookie(req)) return *language;
     if (const auto *language = fromAcceptLanguage(req)) return *language;
     return Languages[0];
@@ -114,8 +139,14 @@ inline constexpr char Runtime[] = R"html(
   };
   document.documentElement.lang = window.I18N_LANG || 'en';
   const selector = document.getElementById('lang');
-  if (selector) selector.addEventListener('change', () => {
-    document.cookie = 'lang=' + encodeURIComponent(selector.value) + ';path=/;max-age=31536000;SameSite=Lax';
+  if (selector) selector.addEventListener('change', async () => {
+    const tag = selector.value;
+    document.cookie = 'lang=' + encodeURIComponent(tag) + ';path=/;max-age=31536000;SameSite=Lax';
+    // The module keeps the choice, so the page stays in this language after a restart and in every browser.
+    try {
+      await fetch('/language', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                                body: 'lang=' + encodeURIComponent(tag)});
+    } catch (error) {}
     // The result page of a form must not be submitted again.
     if (location.pathname === '/') location.reload(); else location.assign('/');
   });

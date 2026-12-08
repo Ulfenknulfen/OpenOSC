@@ -110,6 +110,14 @@ esp_err_t Portal::serve(httpd_req_t *req) {
         return std::strcmp(req->uri, "/") ? ota::updateStatus(req, "application") : settingsPage(req);
     }
     if (!httpSameOrigin(req)) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Invalid origin");
+    if (!std::strcmp(req->uri, "/language")) {
+        char form[32], tag[8];
+        const auto *language = readForm(req, form, sizeof form) && field(form, "lang", tag, sizeof tag) ? web::i18n::find(tag) : nullptr;
+        if (!language) return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "Unknown language");
+        if (!web::i18n::store(*language)) return httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "Could not save the language");
+        httpd_resp_set_status(req, "204 No Content");
+        return httpd_resp_send(req, nullptr, 0);
+    }
     if (!std::strcmp(req->uri, "/files")) return serveFiles(req, files_);
     if (!std::strcmp(req->uri, "/update")) return update(req, false);
     if (!std::strcmp(req->uri, "/update/recovery")) return update(req, true);
@@ -272,7 +280,7 @@ void Portal::poll(bool up, bool swdReady) {
     if (server_) return;
     static constexpr const char *Paths[] = {
         "/", "/mode", "/join", "/services", "/remote", "/scpi-hosts", "/development", "/swd", "/time",
-        "/tx-power", "/ap-password", "/files", "/update", "/update/recovery", "/update/status", "/signal",
+        "/tx-power", "/ap-password", "/language", "/files", "/update", "/update/recovery", "/update/status", "/signal",
 #if OPENOSC_PANEL_BUNDLE
         "/panel", "/panel/", "/panel/download",
 #endif
