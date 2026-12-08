@@ -170,6 +170,24 @@ inline constexpr char DictionaryUk[] = R"json({
   "Name": "Назва",
   "Bluetooth LE": "Bluetooth LE",
   "Bluetooth LE SCPI": "Bluetooth LE SCPI",
-  "wss://relay.example/device": "wss://relay.example/device"
+  "wss://relay.example/device": "wss://relay.example/device",
+  "Error": "Помилка",
+  "Could not read the hostname list.": "Не вдалося прочитати список імен хостів.",
+  "Could not save remote access settings.": "Не вдалося зберегти налаштування віддаленого доступу.",
+  "Could not save the language": "Не вдалося зберегти мову",
+  "Could not save trusted SCPI hostnames.": "Не вдалося зберегти довірені імена хостів SCPI.",
+  "Development Mode requires an active RDP0 instrument link.": "Режим розробки потребує активного з’єднання RDP0 з приладом.",
+  "Enable Development Mode before starting Wireless SWD.": "Увімкніть режим розробки перед запуском Wireless SWD.",
+  "Enter a WSS URL with a path and a URL-safe token of 32 to 127 characters.": "Введіть URL WSS зі шляхом і безпечний для URL токен завдовжки від 32 до 127 символів.",
+  "Enter one plain DNS hostname per line within the list limit.": "Введіть по одному простому DNS-імені хоста в рядку в межах ліміту списку.",
+  "GPIO link is busy. Use Wireless SWD on the instrument or retry when the link is idle.": "Лінію GPIO зайнято. Використайте Wireless SWD на приладі або повторіть спробу, коли лінія звільниться.",
+  "Invalid form": "Недійсна форма",
+  "Invalid hostname form.": "Недійсна форма імен хостів.",
+  "Invalid origin": "Недійсне джерело запиту",
+  "Page not found": "Сторінку не знайдено",
+  "Settings could not be queued": "Не вдалося поставити налаштування в чергу",
+  "The hostname list is too long.": "Список імен хостів задовгий.",
+  "Unexpected request body": "Неочікуване тіло запиту",
+  "Unknown language": "Невідома мова"
 })json";
 }

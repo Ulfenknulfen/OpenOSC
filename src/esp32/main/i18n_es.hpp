@@ -170,6 +170,24 @@ inline constexpr char DictionaryEs[] = R"json({
   "Name": "Nombre",
   "Bluetooth LE": "Bluetooth LE",
   "Bluetooth LE SCPI": "Bluetooth LE SCPI",
-  "wss://relay.example/device": "wss://relay.example/device"
+  "wss://relay.example/device": "wss://relay.example/device",
+  "Error": "Error",
+  "Could not read the hostname list.": "No se pudo leer la lista de nombres de host.",
+  "Could not save remote access settings.": "No se pudieron guardar los ajustes de acceso remoto.",
+  "Could not save the language": "No se pudo guardar el idioma",
+  "Could not save trusted SCPI hostnames.": "No se pudieron guardar los nombres de host SCPI de confianza.",
+  "Development Mode requires an active RDP0 instrument link.": "El modo de desarrollo requiere una conexión activa RDP0 con el instrumento.",
+  "Enable Development Mode before starting Wireless SWD.": "Active el modo de desarrollo antes de iniciar Wireless SWD.",
+  "Enter a WSS URL with a path and a URL-safe token of 32 to 127 characters.": "Introduzca una URL WSS con ruta y un token seguro para URL de 32 a 127 caracteres.",
+  "Enter one plain DNS hostname per line within the list limit.": "Introduzca un nombre de host DNS sencillo por línea, dentro del límite de la lista.",
+  "GPIO link is busy. Use Wireless SWD on the instrument or retry when the link is idle.": "El enlace GPIO está ocupado. Use Wireless SWD en el instrumento o vuelva a intentarlo cuando el enlace esté libre.",
+  "Invalid form": "Formulario no válido",
+  "Invalid hostname form.": "Formulario de nombres de host no válido.",
+  "Invalid origin": "Origen no válido",
+  "Page not found": "Página no encontrada",
+  "Settings could not be queued": "No se pudieron poner en cola los ajustes",
+  "The hostname list is too long.": "La lista de nombres de host es demasiado larga.",
+  "Unexpected request body": "Cuerpo de solicitud inesperado",
+  "Unknown language": "Idioma desconocido"
 })json";
 }
