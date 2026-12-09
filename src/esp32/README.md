@@ -216,8 +216,13 @@ The two-wire connection supports software reset through SWD. For hardware reset 
 ## Web interface language
 
 The module's web pages are English. They translate themselves in the browser into the language chosen with the
-selector in the page header, or into the language of the browser on the first visit. The choice is stored in the
-`lang` cookie. Pages that Recovery serves stay English.
+selector in the page header, or into the language of the browser until a language has been chosen. The module
+keeps the choice in its flash (NVS), so it applies in every browser and survives a restart. Pages that Recovery serves
+stay English.
+
+The [OpenOSC Panel](#openosc-panel) that the module serves takes the same language: it reads `GET /language.json`
+(`{"language":"de"}`, or `""` while none has been chosen) when it starts, and a language picked in the Panel is sent
+back to the module. A Panel opened elsewhere (downloaded file, another host) keeps its own choice and the browser language.
 
 Available: English, Deutsch, Español, Français, Italiano, Русский, Українська and 简体中文 (`zh-CN`). A browser that asks for any
 Chinese (`zh`, also `zh-TW`) gets the Simplified Chinese pages.
