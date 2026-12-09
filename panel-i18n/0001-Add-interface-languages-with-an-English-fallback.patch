@@ -1,7 +1,7 @@
-From 6994e426ed15b2504fbb7ba70c21aa37d2860f47 Mon Sep 17 00:00:00 2001
-From: Claude <noreply@anthropic.com>
+From d42fee83dba15a090e41b03c90070c50b4cd3d06 Mon Sep 17 00:00:00 2001
+From: Ulfenknulfen <patrick@bonner.info>
 Date: Tue, 8 Dec 2026 18:01:02 +0100
-Subject: [PATCH] Add interface languages with an English fallback
+Subject: [PATCH 1/2] Add interface languages with an English fallback
 
 The panel texts go through t(); the language files live in src/i18n (de, es, fr, ru,
 uk, zh-CN). A text without an entry shows English. A language picker sits next to the

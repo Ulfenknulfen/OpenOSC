@@ -1,7 +1,7 @@
 # OpenOSC Panel: interface languages
 
 Patch for [Fyfar/openosc-panel](https://github.com/Fyfar/openosc-panel) (version 0.39.0). It adds the
-interface languages German, Spanish, French, Russian, Ukrainian and Simplified Chinese, with an English
+interface languages German, Spanish, French, Italian, Russian, Ukrainian and Simplified Chinese, with an English
 fallback: a text without an entry shows English.
 
 - Language files: `src/i18n/<language>.ts`; the English text is the key.
@@ -12,7 +12,7 @@ fallback: a text without an entry shows English.
 Apply it to a clone of the panel:
 
     git clone https://github.com/Fyfar/openosc-panel && cd openosc-panel
-    git am /path/to/0001-Add-interface-languages-with-an-English-fallback.patch
+    git am /path/to/000*.patch
 
 Notes:
 
