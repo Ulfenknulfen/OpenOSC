@@ -4,6 +4,7 @@
 #include "i18n_de.hpp"
 #include "i18n_es.hpp"
 #include "i18n_fr.hpp"
+#include "i18n_it.hpp"
 #include "i18n_ru.hpp"
 #include "i18n_uk.hpp"
 #include "i18n_zh_CN.hpp"
@@ -26,6 +27,7 @@ inline constexpr Language Languages[] = {
     {"de", "Deutsch", DictionaryDe},
     {"es", "Español", DictionaryEs},
     {"fr", "Français", DictionaryFr},
+    {"it", "Italiano", DictionaryIt},
     {"ru", "Русский", DictionaryRu},
     {"uk", "Українська", DictionaryUk},
     {"zh-CN", "简体中文", DictionaryZhCn},
