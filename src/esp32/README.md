@@ -219,7 +219,7 @@ The module's web pages are English. They translate themselves in the browser int
 selector in the page header, or into the language of the browser on the first visit. The choice is stored in the
 `lang` cookie. Pages that Recovery serves stay English.
 
-Available: English, Deutsch, Español, Français, Русский, Українська and 简体中文 (`zh-CN`). A browser that asks for any
+Available: English, Deutsch, Español, Français, Italiano, Русский, Українська and 简体中文 (`zh-CN`). A browser that asks for any
 Chinese (`zh`, also `zh-TW`) gets the Simplified Chinese pages.
 
 Each language is a dictionary in `main/i18n_<lang>.hpp`. A key is the English text of the page, a value is its
