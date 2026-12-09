@@ -126,6 +126,9 @@ root. The script uses the standard Python library to download the official
 <https://github.com/Fyfar/openosc-panel/releases/latest/download/openosc-panel.html.gz> and stages it as
 `build/esp32c3/panel/openosc-panel.html.gz` and `build/esp32s3/panel/openosc-panel.html.gz`. Panel releases have included this asset since v0.31.0.
 Add `--panel-tag v0.31.0` to embed a specific release.
+To embed the Panel from this repository's `panel/` folder (it has the interface languages), build its bundle
+with `cd panel && npm ci && npm run build:bundle` and add
+`--panel-file panel/dist/bundle/openosc-panel.html.gz`; see `panel/FORK-NOTES.md`.
 The build needs no Node.js, npm or local Panel checkout. The images are written under
 `build/esp32c3/panel/` and `build/esp32s3/panel/`, and both release ZIPs contain the Panel build.
 Omit `--esp32-only` to stage a full release. The `esp32c3-supermini-panel` and
