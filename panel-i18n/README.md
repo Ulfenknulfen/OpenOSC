@@ -1,5 +1,8 @@
 # OpenOSC Panel: interface languages
 
+Note: these patches are the first version, with a language picker in the Panel. The copy in `../panel/` has no picker
+and takes the language from the Wireless Module (see `../panel/FORK-NOTES.md`).
+
 Patch for [Fyfar/openosc-panel](https://github.com/Fyfar/openosc-panel) (version 0.39.0). It adds the
 interface languages German, Spanish, French, Italian, Russian, Ukrainian and Simplified Chinese, with an English
 fallback: a text without an entry shows English.

@@ -1,11 +1,11 @@
 import { clsx } from 'clsx';
 import {
   Activity, AudioWaveform, Binary, Camera, ChartSpline, Check, CircleCheckBig, Download, Gauge, Info, Loader2, Lock, LockOpen, LogOut,
-  Bluetooth, FolderOpen, Heart, Languages, MoreVertical, Palette, RefreshCw, RotateCcw, ShieldAlert, SquareTerminal, TriangleAlert, Usb, Wifi, X,
+  Bluetooth, FolderOpen, Heart, MoreVertical, Palette, RefreshCw, RotateCcw, ShieldAlert, SquareTerminal, TriangleAlert, Usb, Wifi, X,
 } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { LANGUAGES, language, setLanguage, t } from './i18n';
+import { t } from './i18n';
 import { FW, fwHas, LINK_LABEL, reconnectMs, SHAPES, shownWorkspace, signalQuality, signalText, signalWarning, SWITCH_MS, WORKSPACES, type LinkKind, type Mode, type Workspace } from './device';
 import { fmtHz } from './format';
 import * as io from './io';
@@ -138,7 +138,6 @@ function Header() {
         </Btn>
         <Btn onClick={() => set({ shot: true })} title={t('Device screenshot (DISP:DATA?)')}><Camera size={14} /></Btn>
         <Btn active={con} onClick={() => set({ console: !con })} title={t('SCPI console')}><SquareTerminal size={14} /></Btn>
-        <LanguagePicker />
         <ThemePicker />
         <div className="relative">
           <Btn onClick={() => setMenu(!menu)} title={t('More')}><MoreVertical size={14} /></Btn>
@@ -207,23 +206,6 @@ function ThemePicker() {
 }
 
 // The interface language, in the same kind of popover. Each name is in its own language.
-function LanguagePicker() {
-  const choice = language();
-  return (
-    <>
-      <Btn popoverTarget="language-menu" title={t('Language')} className="[anchor-name:--language]"><Languages size={14} /></Btn>
-      <div id="language-menu" popover="auto" className="inset-auto mt-1 mr-0 w-48 rounded-md border border-border bg-panel p-1 text-sm font-normal text-fg shadow-xl [position-anchor:--language] [position-area:bottom_span-left]">
-        {LANGUAGES.map((item) => (
-          <button key={item.id} onClick={() => setLanguage(item.id)} aria-pressed={item.id === choice} lang={item.id} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-surface">
-            <span className="flex-1">{item.name}</span>
-            <Check size={14} className={item.id === choice ? 'text-accent' : 'invisible'} />
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
-
 // A DMM log, or a trigger waiting to start one, goes on in any other view: say so outside the multimeter's
 // Live workspace (its own screen shows it), and lead back to it.
 function RecButton() {
@@ -366,7 +348,7 @@ function ConnectScreen() {
       <div className="w-full max-w-lg space-y-4">
         <div className="flex items-center gap-2 text-lg font-semibold">
           <Activity size={22} className="text-accent" /> OpenOSC Panel
-          <div className="-my-0.5 ml-auto flex"><LanguagePicker /><ThemePicker /></div>
+          <div className="-my-0.5 ml-auto flex"><ThemePicker /></div>
         </div>
         <div className="rounded-lg border border-border bg-panel p-5">
           <h1 className="text-xl font-semibold">{t('Connect your ZT703S or ZT706S')}</h1>

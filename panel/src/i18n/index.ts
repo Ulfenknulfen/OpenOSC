@@ -27,15 +27,11 @@ export type Language = (typeof LANGUAGES)[number]['id'];
 
 const DICTIONARIES: Record<Exclude<Language, 'en'>, Dictionary> = { de, es, fr, it, ru, uk, 'zh-CN': zhCN };
 
-const KEY = 'openosc-panel.language';
 const known = (id: unknown): id is Language => LANGUAGES.some((l) => l.id === id);
 
-// The saved choice, else the first browser language this build has ('de-AT' → 'de'), else English.
+// The first browser language this build has ('de-AT' → 'de'), else English. Served by the Wireless Module, the
+// Panel then takes the module's language (adoptModuleLanguage): the language is set once, on the module.
 function initial(): Language {
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (known(saved)) return saved;
-  } catch { /* storage blocked: the choice lasts until the page is reloaded */ }
   for (const tag of typeof navigator === 'undefined' ? [] : navigator.languages ?? []) {
     const full = LANGUAGES.find((l) => l.id.toLowerCase() === tag.toLowerCase());
     const base = LANGUAGES.find((l) => l.id.toLowerCase() === tag.split('-')[0].toLowerCase());
@@ -48,32 +44,27 @@ let current: Language = initial();
 const listeners = new Set<() => void>();
 if (typeof document !== 'undefined') document.documentElement.lang = current; // the self-checks run in Node
 
-export const language = () => current;
-
-// Served by the Wireless Module (an http(s) page under /panel/), the language chosen on the module is the global
-// setting: the Panel adopts it at start, and a choice made here is passed back to the module.
+// Served by the Wireless Module (an http(s) page under /panel/), the language chosen on the module's overview page
+// is the global setting. The module answers {"language":"de"}, or "" while none has been chosen; then the browser
+// language stands.
 const onModule = () => typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && location.pathname.startsWith('/panel');
 
-export function setLanguage(id: Language, fromModule = false) {
+const language = () => current;
+
+function setLanguage(id: Language) {
   if (id === current) return;
   current = id;
   if (typeof document !== 'undefined') document.documentElement.lang = id;
-  try { localStorage.setItem(KEY, id); } catch { /* see initial() */ }
-  if (!fromModule && onModule()) {
-    void fetch('/language', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `lang=${id}` })
-      .catch(() => { /* the module is not reachable: the choice stays in this browser */ });
-  }
   listeners.forEach((l) => l());
 }
 
-// The module answers {"language":"de"}, or "" while no language has been chosen on it; then this browser's choice stands.
 export async function adoptModuleLanguage(): Promise<void> {
   if (!onModule()) return;
   try {
     const reply = await fetch('/language.json', { cache: 'no-store' });
     if (!reply.ok) return;
     const { language: id } = (await reply.json()) as { language?: unknown };
-    if (known(id)) setLanguage(id, true);
+    if (known(id)) setLanguage(id);
   } catch { /* an older module has no /language.json, or it is not reachable */ }
 }
 
