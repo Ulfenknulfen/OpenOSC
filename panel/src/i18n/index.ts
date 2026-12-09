@@ -50,12 +50,31 @@ if (typeof document !== 'undefined') document.documentElement.lang = current; //
 
 export const language = () => current;
 
-export function setLanguage(id: Language) {
+// Served by the Wireless Module (an http(s) page under /panel/), the language chosen on the module is the global
+// setting: the Panel adopts it at start, and a choice made here is passed back to the module.
+const onModule = () => typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && location.pathname.startsWith('/panel');
+
+export function setLanguage(id: Language, fromModule = false) {
   if (id === current) return;
   current = id;
   if (typeof document !== 'undefined') document.documentElement.lang = id;
   try { localStorage.setItem(KEY, id); } catch { /* see initial() */ }
+  if (!fromModule && onModule()) {
+    void fetch('/language', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `lang=${id}` })
+      .catch(() => { /* the module is not reachable: the choice stays in this browser */ });
+  }
   listeners.forEach((l) => l());
+}
+
+// The module answers {"language":"de"}, or "" while no language has been chosen on it; then this browser's choice stands.
+export async function adoptModuleLanguage(): Promise<void> {
+  if (!onModule()) return;
+  try {
+    const reply = await fetch('/language.json', { cache: 'no-store' });
+    if (!reply.ok) return;
+    const { language: id } = (await reply.json()) as { language?: unknown };
+    if (known(id)) setLanguage(id, true);
+  } catch { /* an older module has no /language.json, or it is not reachable */ }
 }
 
 export function useLanguage(): Language {

@@ -4,7 +4,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import './index.css';
 import { App } from './App';
-import { t, useLanguage } from './i18n';
+import { adoptModuleLanguage, t, useLanguage } from './i18n';
 import './pwa';
 import { loadPrefs } from './prefs';
 import { loadTheme } from './theme';
@@ -38,6 +38,7 @@ function Localized() {
 
 loadTheme();
 loadPrefs();
+void adoptModuleLanguage();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
