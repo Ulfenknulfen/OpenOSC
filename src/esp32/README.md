@@ -220,7 +220,7 @@ selector in the page header, or into the language of the browser until a languag
 keeps the choice in its flash (NVS), so it applies in every browser and survives a restart. Pages that Recovery serves
 stay English.
 
-The [OpenOSC Panel](#openosc-panel) that the module serves takes the same language: it reads `GET /language.json`
+The [OpenOSC Panel](#built-in-openosc-panel) that the module serves takes the same language: it reads `GET /language.json`
 (`{"language":"de"}`, or `""` while none has been chosen) when it starts, and a language picked in the Panel is sent
 back to the module. A Panel opened elsewhere (downloaded file, another host) keeps its own choice and the browser language.
 
